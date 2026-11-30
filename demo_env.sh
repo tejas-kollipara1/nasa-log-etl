@@ -13,6 +13,16 @@ if ! pgrep -x mongod >/dev/null; then
   "$MONGO_BIN/mongod" --dbpath "$HOME/mongodb/data" --logpath "$HOME/mongodb/logs/mongod.log" \
       --bind_ip 127.0.0.1 --fork >/dev/null && echo "mongod started"
 fi
+# First use of a new clone (run from the repository root): create Hive's embedded metastore. Never part of a timed run.
+if [ -f hive/run_hive.sh ] && [ ! -d .hive/metastore_db ] && command -v schematool >/dev/null; then
+  mkdir -p .hive
+  if (cd .hive && schematool -dbType derby -initSchema >schematool.log 2>&1); then
+    echo "Hive metastore initialised (.hive/metastore_db)"
+  else
+    rm -rf .hive/metastore_db
+    echo "Hive metastore setup failed: see .hive/schematool.log"
+  fi
+fi
 pg_isready -q || echo "PostgreSQL is not running: brew services start postgresql@16"
 
 echo "java: $(java -version 2>&1 | head -1)"

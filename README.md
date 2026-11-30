@@ -50,7 +50,10 @@ curl -O https://ita.ee.lbl.gov/traces/NASA_access_log_Aug95.gz
 gunzip -k *.gz                           # decompression is the ONLY allowed preprocessing
 head -n 20000 NASA_access_log_Jul95 > sample.log   # dev-only test slice
 cd ..
-createdb nasa_logs && psql -d nasa_logs -f sql/schema.sql
+createdb nasa_logs && psql -d nasa_logs -f sql/schema.sql    # first setup only: schema.sql drops and recreates the tables
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+bash hive/setup_hive_mac.sh              # Hive 3.1.3 and its jar fixes (WSL: hive/setup_hive_wsl.sh)
+source demo_env.sh                       # from the repository root; edit its paths for your machine. Creates Hive's metastore on first use
 ```
 
 ## Running the tool

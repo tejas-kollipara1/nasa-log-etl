@@ -11,6 +11,11 @@ mkdir -p "$OUT" "$ROOT/.hive"
 # Local mode runs the MapReduce tasks inside the Hive CLI JVM: give it enough heap for the sort buffers.
 export HADOOP_HEAPSIZE=${HADOOP_HEAPSIZE:-2048}
 cd "$ROOT/.hive"            # embedded Derby metastore (metastore_db/) lives here
+# Without this check, Hive would create an empty metastore_db/ that setup then mistakes for an initialised one.
+if [ ! -d metastore_db ]; then
+  echo "Hive metastore not initialised. From the repository root run: source demo_env.sh (or the hive/setup_hive_* script)" >&2
+  exit 1
+fi
 
 hive \
   --hiveconf fs.defaultFS=file:/// \
