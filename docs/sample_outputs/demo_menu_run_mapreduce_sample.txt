@@ -1,0 +1,97 @@
+
+Select execution pipeline:
+  1. mongodb   
+  2. pig       
+  3. hive      
+  4. mapreduce 
+Enter 1-4: Batch size (records per batch) [100000]: 
+Run mapreduce_20261126_232129: pipeline=mapreduce, batch size=5000, input=sample.log
+Batching: 20000 records -> 4 batches (0.03s)
+Running mapreduce pipeline ...
+[mapreduce] NasaLogETL: 2 jobs done. Success! valid=20000 malformed=0  (full log: out/mapreduce_20261126_232129/mapreduce.log)
+
+Run mapreduce_20261126_232129 completed successfully
+  records processed : 20000 (valid 20000, malformed 0)
+  batches           : 4 (IDs 1..4), batch size 5000, avg batch size 5000.0
+  runtime           : 5.29s  (batching 0.03s, pipeline 5.22s, load 0.05s)
+  view results      : python report/report.py --run-id mapreduce_20261126_232129
+==============================================================================
+ ETL RUN REPORT  -  mapreduce_20261126_232129
+==============================================================================
+  Pipeline                      : mapreduce
+  Status                        : success
+  Input files                   : sample.log
+  Runtime (read -> DB commit)   : 5.294 s
+  Batch size                    : 5,000 records
+  Batches                       : 4 (batch IDs 1..4)
+  Average batch size            : 5,000.00 records
+  Records processed             : 20,000
+  Valid records                 : 20,000
+  Malformed records             : 0
+  Started at                    : 2026-11-26 23:21:29.663773
+  Executed at (results written) : 2026-11-26 23:21:34.913338
+
+  Batch details
++----------+--------------+-----------------+
+| batch_id | record_count | malformed_count |
++----------+--------------+-----------------+
+|        1 |        5,000 |               0 |
+|        2 |        5,000 |               0 |
+|        3 |        5,000 |               0 |
+|        4 |        5,000 |               0 |
++----------+--------------+-----------------+
+
+Q1 Daily Traffic Summary   [pipeline=mapreduce, run=mapreduce_20261126_232129, batch_id=1..4, runtime=5.294s]
++------------+-------------+---------------+-------------+
+| log_date   | status_code | request_count | total_bytes |
++------------+-------------+---------------+-------------+
+| 1995-07-01 |         200 |        17,844 | 494,463,458 |
+| 1995-07-01 |         302 |           779 |      65,046 |
+| 1995-07-01 |         304 |         1,281 |           0 |
+| 1995-07-01 |         404 |            96 |           0 |
++------------+-------------+---------------+-------------+
+  4 rows
+
+Q2 Top Requested Resources   [pipeline=mapreduce, run=mapreduce_20261126_232129, batch_id=1..4, runtime=5.294s]
++---------+-------------------------------------------------+---------------+-------------+---------------------+
+| rank_no | resource_path                                   | request_count | total_bytes | distinct_host_count |
++---------+-------------------------------------------------+---------------+-------------+---------------------+
+|       1 | /images/NASA-logosmall.gif                      |         1,344 |     855,168 |               1,068 |
+|       2 | /images/KSC-logosmall.gif                       |         1,129 |   1,193,164 |                 999 |
+|       3 | /shuttle/countdown/                             |           849 |   3,148,150 |                 749 |
+|       4 | /shuttle/countdown/count.gif                    |           849 |  31,643,350 |                 714 |
+|       5 | /images/MOSAIC-logosmall.gif                    |           499 |     162,624 |                 445 |
+|       6 | /images/USA-logosmall.gif                       |           496 |     104,364 |                 441 |
+|       7 | /images/ksclogo-medium.gif                      |           494 |   2,657,298 |                 430 |
+|       8 | /images/WORLD-logosmall.gif                     |           491 |     293,691 |                 436 |
+|       9 | /shuttle/missions/sts-71/sts-71-patch-small.gif |           476 |   5,002,410 |                 349 |
+|      10 | /shuttle/missions/sts-71/images/images.html     |           467 |   3,404,764 |                 430 |
+|      11 | /images/launch-logo.gif                         |           432 |     669,783 |                 388 |
+|      12 | /shuttle/countdown/liftoff.html                 |           406 |   1,198,032 |                 237 |
+|      13 | /shuttle/countdown/video/livevideo.gif          |           389 |  22,864,735 |                 199 |
+|      14 | /shuttle/missions/sts-71/mission-sts-71.html    |           385 |   4,406,640 |                 336 |
+|      15 | /                                               |           351 |   2,376,864 |                 303 |
+|      16 | /ksc.html                                       |           301 |   2,009,016 |                 247 |
+|      17 | /images/ksclogosmall.gif                        |           298 |   1,010,530 |                 268 |
+|      18 | /shuttle/missions/missions.html                 |           269 |   2,169,250 |                 237 |
+|      19 | /images/launchmedium.gif                        |           215 |   2,394,306 |                 191 |
+|      20 | /htbin/cdt_main.pl                              |           146 |     469,244 |                  95 |
++---------+-------------------------------------------------+---------------+-------------+---------------------+
+  20 rows
+
+Q3 Hourly Error Analysis   [pipeline=mapreduce, run=mapreduce_20261126_232129, batch_id=1..4, runtime=5.294s]
++------------+----------+---------------------+---------------------+------------+----------------------+
+| log_date   | log_hour | error_request_count | total_request_count | error_rate | distinct_error_hosts |
++------------+----------+---------------------+---------------------+------------+----------------------+
+| 1995-07-01 |        0 |                  24 |               3,565 |     0.0067 |                   12 |
+| 1995-07-01 |        1 |                  10 |               3,004 |     0.0033 |                    7 |
+| 1995-07-01 |        2 |                  12 |               2,268 |     0.0053 |                    9 |
+| 1995-07-01 |        3 |                  16 |               1,734 |     0.0092 |                    5 |
+| 1995-07-01 |        4 |                  10 |               1,482 |     0.0067 |                    8 |
+| 1995-07-01 |        5 |                   9 |               1,343 |     0.0067 |                    5 |
+| 1995-07-01 |        6 |                   4 |               1,528 |     0.0026 |                    3 |
+| 1995-07-01 |        7 |                   2 |               1,557 |     0.0013 |                    1 |
+| 1995-07-01 |        8 |                   6 |               1,927 |     0.0031 |                    4 |
+| 1995-07-01 |        9 |                   3 |               1,592 |     0.0019 |                    2 |
++------------+----------+---------------------+---------------------+------------+----------------------+
+  10 rows

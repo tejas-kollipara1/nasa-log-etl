@@ -1,0 +1,32 @@
+== mapreduce_20261129_231834
+q1: OK  (reference 290 rows, pipeline 290 rows)
+q2: OK  (reference 20 rows, pipeline 20 rows)
+q3: OK  (reference 1369 rows, pipeline 1369 rows)
+batch_stats: OK  (reference 35 rows, pipeline 35 rows)
+  reference: total_records=3461613 malformed=12 batches=35
+  pipeline: total_records=3461613 malformed=12 batches=35
+
+== mongodb_20261129_232436
+q1: OK  (reference 290 rows, pipeline 290 rows)
+q2: OK  (reference 20 rows, pipeline 20 rows)
+q3: OK  (reference 1369 rows, pipeline 1369 rows)
+batch_stats: OK  (reference 35 rows, pipeline 35 rows)
+  reference: total_records=3461613 malformed=12 batches=35
+  pipeline: total_records=3461613 malformed=12 batches=35
+
+== pig_20261129_234045
+q1: OK  (reference 290 rows, pipeline 290 rows)
+q2: OK  (reference 20 rows, pipeline 20 rows)
+q3: OK  (reference 1369 rows, pipeline 1369 rows)
+batch_stats: OK  (reference 35 rows, pipeline 35 rows)
+  reference: total_records=3461613 malformed=12 batches=35
+  pipeline: total_records=3461613 malformed=12 batches=35
+
+== hive_20261130_000204
+q1: OK  (reference 290 rows, pipeline 290 rows)
+q2: OK  (reference 20 rows, pipeline 20 rows)
+q3: OK  (reference 1369 rows, pipeline 1369 rows)
+batch_stats: OK  (reference 35 rows, pipeline 35 rows)
+  reference: total_records=3461613 malformed=12 batches=35
+  pipeline: total_records=3461613 malformed=12 batches=35
+

@@ -1,0 +1,95 @@
+=== mongodb  batch_size=25000  22:29:40
+Batching: 3461613 records -> 139 batches (5.95s)
+  records processed : 3461613 (valid 3461601, malformed 12)
+  batches           : 139 (IDs 1..139), batch size 25000, avg batch size 24903.69
+  runtime           : 237.38s  (batching 5.95s, pipeline 231.21s, load 0.22s)
+=== pig  batch_size=25000  22:33:38
+Batching: 3461613 records -> 139 batches (3.12s)
+  records processed : 3461613 (valid 3461601, malformed 12)
+  batches           : 139 (IDs 1..139), batch size 25000, avg batch size 24903.69
+  runtime           : 162.44s  (batching 3.12s, pipeline 159.13s, load 0.19s)
+=== hive  batch_size=25000  22:38:06
+Batching: 3461613 records -> 139 batches (4.36s)
+  records processed : 3461613 (valid 3461601, malformed 12)
+  batches           : 139 (IDs 1..139), batch size 25000, avg batch size 24903.69
+  runtime           : 178.46s  (batching 4.36s, pipeline 173.96s, load 0.14s)
+=== mapreduce  batch_size=25000  22:42:45
+Batching: 3461613 records -> 139 batches (5.12s)
+  records processed : 3461613 (valid 3461601, malformed 12)
+  batches           : 139 (IDs 1..139), batch size 25000, avg batch size 24903.69
+  runtime           : 67.01s  (batching 5.12s, pipeline 61.73s, load 0.16s)
+=== mongodb  batch_size=100000  22:43:52
+Batching: 3461613 records -> 35 batches (5.11s)
+  records processed : 3461613 (valid 3461601, malformed 12)
+  batches           : 35 (IDs 1..35), batch size 100000, avg batch size 98903.23
+  runtime           : 355.12s  (batching 5.11s, pipeline 349.80s, load 0.22s)
+=== pig  batch_size=100000  22:51:50
+Batching: 3461613 records -> 35 batches (4.53s)
+  records processed : 3461613 (valid 3461601, malformed 12)
+  batches           : 35 (IDs 1..35), batch size 100000, avg batch size 98903.23
+  runtime           : 173.32s  (batching 4.53s, pipeline 168.60s, load 0.20s)
+=== hive  batch_size=100000  22:56:05
+Batching: 3461613 records -> 35 batches (4.69s)
+  records processed : 3461613 (valid 3461601, malformed 12)
+  batches           : 35 (IDs 1..35), batch size 100000, avg batch size 98903.23
+  runtime           : 190.37s  (batching 4.69s, pipeline 185.55s, load 0.13s)
+=== mapreduce  batch_size=100000  23:00:43
+Batching: 3461613 records -> 35 batches (4.65s)
+  records processed : 3461613 (valid 3461601, malformed 12)
+  batches           : 35 (IDs 1..35), batch size 100000, avg batch size 98903.23
+  runtime           : 92.21s  (batching 4.65s, pipeline 87.41s, load 0.15s)
+=== mongodb  batch_size=500000  23:03:38
+Batching: 3461613 records -> 7 batches (6.16s)
+  records processed : 3461613 (valid 3461601, malformed 12)
+  batches           : 7 (IDs 1..7), batch size 500000, avg batch size 494516.14
+  runtime           : 313.91s  (batching 6.16s, pipeline 307.55s, load 0.19s)
+=== pig  batch_size=500000  23:10:15
+Batching: 3461613 records -> 7 batches (4.65s)
+  records processed : 3461613 (valid 3461601, malformed 12)
+  batches           : 7 (IDs 1..7), batch size 500000, avg batch size 494516.14
+  runtime           : 172.32s  (batching 4.65s, pipeline 167.46s, load 0.21s)
+=== hive  batch_size=500000  23:14:55
+Batching: 3461613 records -> 7 batches (5.05s)
+  records processed : 3461613 (valid 3461601, malformed 12)
+  batches           : 7 (IDs 1..7), batch size 500000, avg batch size 494516.14
+  runtime           : 194.51s  (batching 5.05s, pipeline 189.02s, load 0.44s)
+=== mapreduce  batch_size=500000  23:19:32
+Batching: 3461613 records -> 7 batches (4.75s)
+  records processed : 3461613 (valid 3461601, malformed 12)
+  batches           : 7 (IDs 1..7), batch size 500000, avg batch size 494516.14
+  runtime           : 62.80s  (batching 4.75s, pipeline 57.93s, load 0.12s)
+Runtime in seconds, read input -> PostgreSQL COMMIT  (input=NASA_access_log_Jul95,NASA_access_log_Aug95)
+cell = mean of n runs [min-max]
+
++------------+-------------+----------------+---------------------+---------------------+---------------------+------------------+
+| batch_size | num_batches | avg_batch_size | mongodb             | pig                 | hive                | mapreduce        |
++------------+-------------+----------------+---------------------+---------------------+---------------------+------------------+
+|     25,000 |         139 |       24903.69 | 237.4               | 162.4               | 178.5               | 67.0             |
+|     50,000 |          70 |       49451.61 | 207.6               | -                   | -                   | -                |
+|    100,000 |          35 |       98903.23 | 332.3 [196-509] n=5 | 186.4 [173-210] n=4 | 169.1 [148-190] n=2 | 78.9 [66-92] n=2 |
+|    500,000 |           7 |      494516.14 | 313.9               | 172.3               | 194.5               | 62.8             |
++------------+-------------+----------------+---------------------+---------------------+---------------------+------------------+
+Latest successful run per pipeline  (input=NASA_access_log_Jul95,NASA_access_log_Aug95)
++---------------------------+-----------+------------+-------------+----------------+---------------+-----------+-------------+
+| run_id                    | pipeline  | batch_size | num_batches | avg_batch_size | total_records | malformed | runtime_sec |
++---------------------------+-----------+------------+-------------+----------------+---------------+-----------+-------------+
+| mongodb_20261126_230501   | mongodb   |    500,000 |           7 |      494516.14 |     3,461,613 |        12 |     313.906 |
+| pig_20261126_231203       | pig       |    500,000 |           7 |      494516.14 |     3,461,613 |        12 |     172.322 |
+| hive_20261126_231617      | hive      |    500,000 |           7 |      494516.14 |     3,461,613 |        12 |     194.510 |
+| mapreduce_20261126_231932 | mapreduce |    500,000 |           7 |      494516.14 |     3,461,613 |        12 |      62.800 |
++---------------------------+-----------+------------+-------------+----------------+---------------+-----------+-------------+
+
+Result equivalence vs mongodb_20261126_230501 (rows that differ between the two runs)
++---------------------------+-------+----------------+-----------+
+| compared_run              | query | differing_rows | result    |
++---------------------------+-------+----------------+-----------+
+| pig_20261126_231203       | Q1    |              0 | IDENTICAL |
+| pig_20261126_231203       | Q2    |              0 | IDENTICAL |
+| pig_20261126_231203       | Q3    |              0 | IDENTICAL |
+| hive_20261126_231617      | Q1    |              0 | IDENTICAL |
+| hive_20261126_231617      | Q2    |              0 | IDENTICAL |
+| hive_20261126_231617      | Q3    |              0 | IDENTICAL |
+| mapreduce_20261126_231932 | Q1    |              0 | IDENTICAL |
+| mapreduce_20261126_231932 | Q2    |              0 | IDENTICAL |
+| mapreduce_20261126_231932 | Q3    |              0 | IDENTICAL |
++---------------------------+-------+----------------+-----------+

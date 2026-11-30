@@ -1,0 +1,21 @@
+data/
+work/
+out/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+*.pdf
+.hive/
+mapreduce/nasa-mr.jar
+mapreduce/classes/
+derby.log
+archive/
+DAS839_*
+# videos, other decks and rehearsal notes (GitHub rejects files over 100 MB)
+*.mp4
+*.mov
+*.pptx
+DEMO_PLAN*.md
+# the submitted report and slides are the only PDFs in the repository
+!docs/*.pdf

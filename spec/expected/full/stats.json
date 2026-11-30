@@ -1,0 +1,191 @@
+{
+  "pipeline": "reference",
+  "input_files": [
+    "NASA_access_log_Jul95",
+    "NASA_access_log_Aug95"
+  ],
+  "batch_size": 100000,
+  "total_records": 3461613,
+  "valid_records": 3461601,
+  "malformed_records": 12,
+  "num_batches": 35,
+  "avg_batch_size": 98903.22857142857,
+  "batches": [
+    {
+      "batch_id": 1,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 2,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 3,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 4,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 5,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 6,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 7,
+      "record_count": 100000,
+      "malformed_count": 1
+    },
+    {
+      "batch_id": 8,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 9,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 10,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 11,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 12,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 13,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 14,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 15,
+      "record_count": 100000,
+      "malformed_count": 3
+    },
+    {
+      "batch_id": 16,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 17,
+      "record_count": 100000,
+      "malformed_count": 1
+    },
+    {
+      "batch_id": 18,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 19,
+      "record_count": 100000,
+      "malformed_count": 1
+    },
+    {
+      "batch_id": 20,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 21,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 22,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 23,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 24,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 25,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 26,
+      "record_count": 100000,
+      "malformed_count": 4
+    },
+    {
+      "batch_id": 27,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 28,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 29,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 30,
+      "record_count": 100000,
+      "malformed_count": 1
+    },
+    {
+      "batch_id": 31,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 32,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 33,
+      "record_count": 100000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 34,
+      "record_count": 100000,
+      "malformed_count": 1
+    },
+    {
+      "batch_id": 35,
+      "record_count": 61613,
+      "malformed_count": 0
+    }
+  ],
+  "runtime_sec": 15.908
+}

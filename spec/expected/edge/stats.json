@@ -1,0 +1,30 @@
+{
+  "pipeline": "reference",
+  "input_files": [
+    "edge_cases.log"
+  ],
+  "batch_size": 10,
+  "total_records": 29,
+  "valid_records": 17,
+  "malformed_records": 12,
+  "num_batches": 3,
+  "avg_batch_size": 9.666666666666666,
+  "batches": [
+    {
+      "batch_id": 1,
+      "record_count": 10,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 2,
+      "record_count": 10,
+      "malformed_count": 5
+    },
+    {
+      "batch_id": 3,
+      "record_count": 9,
+      "malformed_count": 7
+    }
+  ],
+  "runtime_sec": 1.493
+}

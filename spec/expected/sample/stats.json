@@ -1,0 +1,35 @@
+{
+  "pipeline": "reference",
+  "input_files": [
+    "sample.log"
+  ],
+  "batch_size": 5000,
+  "total_records": 20000,
+  "valid_records": 20000,
+  "malformed_records": 0,
+  "num_batches": 4,
+  "avg_batch_size": 5000.0,
+  "batches": [
+    {
+      "batch_id": 1,
+      "record_count": 5000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 2,
+      "record_count": 5000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 3,
+      "record_count": 5000,
+      "malformed_count": 0
+    },
+    {
+      "batch_id": 4,
+      "record_count": 5000,
+      "malformed_count": 0
+    }
+  ],
+  "runtime_sec": 0.1
+}
