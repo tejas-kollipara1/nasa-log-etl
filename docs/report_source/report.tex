@@ -37,6 +37,8 @@
 
 % ---- submission links (edit here only)
 \newcommand{\repourl}{https://github.com/tejas-kollipara1/nasa-log-etl}
+\newcommand{\rd}[1]{\href{\repourl/tree/main/#1}{\textcolor{blue}{\nolinkurl{#1/}}}}  % folder in the repository
+\newcommand{\rf}[1]{\href{\repourl/blob/main/#1}{\textcolor{blue}{\nolinkurl{#1}}}}   % file in the repository
 \newcommand{\videourl}{https://drive.google.com/file/d/14Ijyg3xPAA4YNgEEas9lNtoAyVJohBRx/view}
 
 \begin{document}
@@ -56,8 +58,8 @@ Harsha Vardhan Doppalapudi (BT2024106) & Pig pipeline & Pig pipeline \\
 Vinay Reddy Y (BT2024174)              & Pig pipeline & Hive pipeline \\
 \bottomrule
 \end{tabular}}\\[6pt]
-Git repository: \href{\repourl}{\nolinkurl{\repourl}}\\
-Video: \href{\videourl}{Google Drive} (22:57)\qquad November 2026
+Git repository: \href{\repourl}{\textcolor{blue}{\nolinkurl{\repourl}}}\\
+Video: \href{\videourl}{\textcolor{blue}{Google Drive}} (22:57)\qquad November 2026
 \end{center}
 
 \begin{abstract}
@@ -80,15 +82,15 @@ together took under 7\,s in every run, so the engines' execution models explain 
 \toprule
 \textbf{Submission requirement} & \textbf{Where} \\
 \midrule
-1. Source code and scripts & \f{controller/}, \f{mongo/}, \f{pig/}, \f{hive/}, \f{mapreduce/}, \f{report/}, \f{webui/}; tests and answer keys in \f{spec/} \\
+1. Source code and scripts & \rd{controller}, \rd{mongo}, \rd{pig}, \rd{hive}, \rd{mapreduce}, \rd{report}, \rd{webui}; tests and answer keys in \rd{spec} \\
 2. Git repository & \href{\repourl}{\textcolor{blue}{\nolinkurl{\repourl}}} \\
-3. Compact report (PDF) & this document, \f{docs/Final_Report.pdf} \\
-4. Video presentation & \href{\videourl}{\textcolor{blue}{Google Drive}}; timeline in \f{docs/VIDEO.md} \\
-5. Database schema and load scripts & \f{sql/schema.sql}, \f{report/loader.py} (described in Section~\ref{sec:schema}) \\
-6. Sample outputs, screenshots & \f{docs/sample_outputs/}, \f{docs/screenshots/} \\
+3. Compact report (PDF) & this document, \rf{docs/Final_Report.pdf} \\
+4. Video presentation & \href{\videourl}{\textcolor{blue}{Google Drive}}; timeline in \rf{docs/VIDEO.md} \\
+5. Database schema and load scripts & \rf{sql/schema.sql}, \rf{report/loader.py} (described in Section~\ref{sec:schema}) \\
+6. Sample outputs, screenshots & \rd{docs/sample_outputs}, \rd{docs/screenshots} \\
 \bottomrule
 \end{tabularx}
-\caption{Final submission items (paths are relative to the root of the Git repository).}
+\caption{Final submission items (each path links to that file or folder in the Git repository).}
 \label{tab:submission}
 \end{table}
 
