@@ -2,9 +2,10 @@
 % Build (from this folder): tectonic report.tex   -> report.pdf, copied to ../Final_Report.pdf (and docs/Final_Report.pdf in the repository)
 \documentclass[10.5pt]{article}
 
-\usepackage[a4paper, margin=2.1cm]{geometry}
+\usepackage[a4paper, hmargin=1.9cm, top=1.5cm, bottom=1.7cm]{geometry}
 \usepackage{amsmath, amssymb}
 \usepackage{booktabs}
+\usepackage{float}
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{multirow}
@@ -25,7 +26,10 @@
 \setlist{itemsep=1pt, topsep=3pt}
 \setlength{\parskip}{3pt}
 \setlength{\emergencystretch}{3em}
-\captionsetup[table]{skip=5pt}
+\captionsetup[table]{skip=4pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
@@ -128,8 +132,8 @@ output contract, the loader, the schema and the report are shared.}
 \end{figure}
 
 The tool is one program with one entry point (\f{controller/run.py}). It shows a menu of the four pipelines
-(or takes \texttt{--pipeline}) and a batch size. It writes the batch files, starts the timer, runs the chosen
-engine, loads the engine's four output files into PostgreSQL, and stops the timer after the \texttt{COMMIT}.
+(or takes \texttt{--pipeline}) and a batch size. It starts the timer before it opens the input
+files, writes the batch files, runs the chosen engine, loads the engine's four output files into PostgreSQL, and stops the timer after the \texttt{COMMIT}.
 \textbf{All parsing, cleaning and aggregation happen inside the selected engine}: Python only copies raw lines
 into batch files and inserts the final aggregated rows. A failed run (non-zero exit, missing output or a DB
 error) is still recorded with status \texttt{failed}.
@@ -222,8 +226,8 @@ also need the R2--R4 checks and a malformed flag per row. (ii) \cls{parsed} is \
 data exposed a real bug here: as a text table it used Hive's default field separator \texttt{\textbackslash 001},
 and two \emph{valid} Aug95 requests contain a literal Ctrl-A byte, so their rows split and the columns shifted.
 Hive then reported one extra Q1 row and two fewer errors in Q3 (31 Aug, 11:00). Storing \cls{parsed} as ORC
-(binary columnar) fixed it, and both lines are now in the edge-case answer key. (iii) Two jar clashes between
-Hive~3.1.3 and Hadoop~3.4 (commons-lang3, commons-collections) are fixed by \f{hive/setup_hive_mac.sh}.
+(binary columnar) fixed it, and both lines are now in the edge-case answer key. (iii) Three library conflicts between
+Hive~3.1.3 and Hadoop~3.4 (guava, commons-lang3, commons-collections) are fixed by \f{hive/setup_hive_mac.sh}.
 
 \subsection{MapReduce (Java, Hadoop 3.4.3 LocalJobRunner)}
 \begin{enumerate}
@@ -244,7 +248,9 @@ paths globally.
 % ==================================================================
 \section{Query implementation across engines}
 
-\begin{table}[h]
+Table~\ref{tab:queries} shows how each engine implements the three queries and the batch statistics.
+
+\begin{table}[H]
 \centering\footnotesize
 \begin{tabularx}{\textwidth}{@{}L{1.55cm}YYYY@{}}
 \toprule
@@ -259,7 +265,7 @@ Q3 distinct err.\ hosts & 2-level \cls{\$group}, hosts with errors $>0$ & nested
 batch\_stats & \cls{\$group batch\_id} on all records & \cls{GROUP} before \cls{SPLIT} & \cls{GROUP BY batch\_id} on all rows & key \texttt{B|batch}, every record \\
 \bottomrule
 \end{tabularx}
-\caption{The same logical query in four paradigms. Q2 ties are broken by path ascending; error\_rate is never
+\caption{\label{tab:queries}The same logical query in four paradigms. Q2 ties are broken by path ascending; error\_rate is never
 rounded in the engine (the report shows 4 decimals).}
 \end{table}
 
@@ -365,7 +371,7 @@ and all twelve produced identical Q1--Q3 results. The last three rows are contex
 \begin{figure}[h]
 \centering
 \begin{tikzpicture}
-\begin{axis}[ybar, width=0.82\textwidth, height=5.0cm, bar width=9pt, ymin=0, ymax=400,
+\begin{axis}[ybar, width=0.82\textwidth, height=4.6cm, bar width=9pt, ymin=0, ymax=480,
   ylabel={runtime (s)}, xlabel={batch size (records)}, symbolic x coords={25k,100k,500k}, xtick=data,
   enlarge x limits=0.25, legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, font=\footnotesize, draw=none},
   nodes near coords, nodes near coords style={font=\tiny, rotate=90, anchor=west}, every axis label/.style={font=\footnotesize},
